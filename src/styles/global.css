@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+/* Neutral, monochrome palette: piano-black and white keys. */
+@theme {
+  --color-ink: #0a0a0a;
+  --color-ink-2: #131313;
+  --color-ink-3: #1d1d1d;
+  --color-ivory: #f5f5f4;
+  --color-muted: #a3a3a3;
+  --color-faint: #6b6b6b;
+
+  --font-sans: "Times New Roman", Times, serif;
+}
+
+@layer base {
+  html {
+    /* Times runs small; bump the base so body and small labels stay readable. */
+    font-size: 112.5%;
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+    background: var(--color-ink);
+    color: var(--color-ivory);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    letter-spacing: -0.01em;
+    font-weight: 400;
+  }
+
+  ::selection {
+    background: var(--color-ivory);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-ivory);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+  }
+}
+
+@layer components {
+  .eyebrow {
+    @apply text-xs font-medium uppercase tracking-[0.25em] text-muted;
+  }
+
+  .section-title {
+    @apply text-4xl leading-[1.05] font-normal text-ivory sm:text-5xl md:text-6xl;
+  }
+
+  .btn-primary,
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 px-7 py-3.5 text-xs font-medium uppercase tracking-[0.2em] transition-colors duration-200;
+  }
+  .btn-primary {
+    @apply bg-ivory text-ink hover:bg-white;
+  }
+  .btn-ghost {
+    @apply border border-ivory/25 text-ivory hover:border-ivory hover:bg-ivory/5;
+  }
+
+  /* Fade-up on scroll; toggled by the observer in Base.astro. */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+      opacity 0.8s ease,
+      transform 0.8s ease;
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Thin rule used between sections. */
+.rule {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--color-ivory), transparent);
+  opacity: 0.2;
+}

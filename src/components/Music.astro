@@ -1,0 +1,46 @@
+---
+import { site, albumVideos } from "../data/site";
+import YouTube from "./YouTube.astro";
+---
+
+<section id="music" class="relative overflow-hidden bg-ink-2 py-24 sm:py-32">
+
+  <div class="relative mx-auto max-w-7xl px-5 sm:px-8">
+    <div class="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+      <div class="reveal">
+        <img
+          src={site.images.album}
+          alt="Melodies of Life album cover"
+          loading="lazy"
+          class="aspect-square w-full max-w-lg object-cover shadow-[0_40px_80px_-20px_rgba(0,0,0,0.8)]"
+        />
+      </div>
+
+      <div class="reveal">
+        <p class="eyebrow mb-4">New album · Out now</p>
+        <h2 class="section-title">Melodies of Life</h2>
+        <p class="mt-6 max-w-lg leading-relaxed text-muted">
+          After three decades bringing other artists' music to life, Alex steps forward with his own: lyrical, cinematic piano compositions about family, seasons and the passage of time.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href={site.albumUrl} class="btn-primary" target="_blank" rel="noopener">Stream or download</a>
+          <a href={site.socials.find((s) => s.name === "Spotify")?.href} class="btn-ghost" target="_blank" rel="noopener">Follow on Spotify</a>
+        </div>
+
+        <iframe
+          title="Alex Alessandroni Jr. on Spotify"
+          src={`https://open.spotify.com/embed/artist/${site.spotifyArtistId}?utm_source=generator&theme=0`}
+          class="mt-10 h-[152px] w-full border-0"
+          loading="lazy"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+      </div>
+    </div>
+
+    <div class="mt-24">
+      <h3 class="reveal mb-8 text-3xl text-ivory">Official videos</h3>
+      <div class="grid gap-5 sm:grid-cols-2">
+        {albumVideos.map((v) => <div class="reveal"><YouTube id={v.id} title={v.title} duration={v.duration} /></div>)}
+      </div>
+    </div>
+  </div>
+</section>

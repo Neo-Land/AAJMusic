@@ -1,0 +1,20 @@
+---
+import { site } from "../data/site";
+---
+
+<section id="contact" class="relative py-24 sm:py-32">
+  <div class="rule mx-auto mb-24 max-w-5xl"></div>
+  <div class="mx-auto max-w-3xl px-5 text-center sm:px-8">
+    <p class="eyebrow reveal mb-4">Contact</p>
+    <h2 class="section-title reveal">Let's make music</h2>
+    <p class="reveal mx-auto mt-6 max-w-xl text-muted">
+      For lessons, session work, arranging or musical direction, book a time directly or reach Alex through any of the channels below.
+    </p>
+
+    <!-- TODO: add a contact form (e.g. a Cloudflare Pages Function) or an email address once Alex picks one. -->
+    <div class="reveal mt-10 flex flex-wrap justify-center gap-3">
+      <a href={site.lessonsUrl} class="btn-primary" target="_blank" rel="noopener">Book a lesson</a>
+      <a href={site.socials[0].href} class="btn-ghost" target="_blank" rel="noopener">Message on Instagram</a>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,37 @@
+---
+import { site, performanceClips } from "../data/site";
+import YouTube from "./YouTube.astro";
+---
+
+<section id="gallery" class="py-24 sm:py-32">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+    <div class="reveal mb-12">
+      <p class="eyebrow mb-4">Gallery</p>
+      <h2 class="section-title">On stage &amp; in the studio</h2>
+    </div>
+
+    <figure class="reveal relative mb-5 overflow-hidden">
+      <img src={site.images.pinkRehearsal} alt="Alex in production rehearsals with Pink in Las Vegas" loading="lazy" class="aspect-[16/9] w-full object-cover" />
+      <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/90 to-transparent p-6 text-2xl text-ivory">
+        Production rehearsals in Las Vegas with Pink
+      </figcaption>
+    </figure>
+
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {
+        performanceClips.map((c) =>
+          c.youtubeId ? (
+            <div class="reveal"><YouTube id={c.youtubeId} title={c.title} duration={c.duration} /></div>
+          ) : (
+            <figure class="reveal group relative aspect-video overflow-hidden bg-ink-3">
+              <img src={c.poster} alt="" loading="lazy" class="h-full w-full object-cover opacity-75 transition duration-500 group-hover:scale-105" />
+              <figcaption class="absolute inset-0 flex items-end bg-gradient-to-t from-ink/95 via-ink/20 to-transparent p-4">
+                <span class="text-lg leading-snug text-ivory">{c.title}</span>
+              </figcaption>
+            </figure>
+          ),
+        )
+      }
+    </div>
+  </div>
+</section>

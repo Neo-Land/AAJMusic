@@ -1,0 +1,61 @@
+---
+import { story, playedWith } from "../data/site";
+---
+
+<section id="story" class="relative py-24 sm:py-32">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+    <div class="grid gap-14 lg:grid-cols-[1fr_1.4fr] lg:gap-20">
+      <div class="reveal lg:sticky lg:top-28 lg:self-start">
+        <p class="eyebrow mb-4">The story</p>
+        <h2 class="section-title">From the Spaghetti Western to the world's biggest stages</h2>
+        <p class="mt-6 max-w-md text-muted">
+          A classical pianist from Rome, schooled in American music at Berklee, who became the musical director pop royalty trusted with their live sound.
+        </p>
+      </div>
+
+      <ol class="relative border-l border-ivory/30">
+        {
+          story.map((s) => (
+            <li class="reveal relative pb-14 pl-8 last:pb-0 sm:pl-12">
+              <span class="absolute top-1.5 -left-[5px] h-2.5 w-2.5 rotate-45 bg-ivory" />
+              <p class="text-xs tracking-[0.25em] text-faint uppercase">
+                {s.place} · {s.era}
+              </p>
+              <h3 class="mt-2 text-3xl text-ivory">{s.title}</h3>
+              <p class="mt-3 max-w-xl leading-relaxed text-muted">{s.body}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </div>
+
+  <!-- Played-with marquee -->
+  <div class="mt-28 overflow-hidden border-y border-ivory/10 py-7" aria-label="Artists Alex has performed with">
+    <p class="eyebrow mb-5 text-center">Performed, directed &amp; recorded with</p>
+    <div class="marquee flex w-max gap-12 text-3xl whitespace-nowrap text-ivory/80 sm:text-4xl">
+      {
+        [...playedWith, ...playedWith].map((name, i) => (
+          <span aria-hidden={i >= playedWith.length ? "true" : undefined} class="flex items-center gap-12">
+            {name}
+            <span class="text-faint">•</span>
+          </span>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<style>
+  .marquee {
+    animation: marquee 60s linear infinite;
+  }
+  .marquee:hover {
+    animation-play-state: paused;
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+</style>

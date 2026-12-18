@@ -1,0 +1,14 @@
+---
+import { site } from "../data/site";
+const year = new Date().getFullYear();
+---
+
+<footer class="border-t border-ivory/10 py-12">
+  <div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-6 px-5 sm:flex-row sm:px-8">
+    <p class="text-xl">Alex Alessandroni <span class="text-muted">Jr.</span></p>
+    <ul class="flex flex-wrap justify-center gap-x-6 gap-y-2 text-sm text-muted">
+      {site.socials.map((s) => <li><a href={s.href} class="hover:text-white" target="_blank" rel="noopener">{s.name}</a></li>)}
+    </ul>
+    <p class="text-xs text-faint">© {year} {site.name}</p>
+  </div>
+</footer>

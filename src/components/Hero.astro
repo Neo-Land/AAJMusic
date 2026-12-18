@@ -1,0 +1,40 @@
+---
+import { site } from "../data/site";
+import { stats } from "../data/credits";
+---
+
+<section id="top" class="relative isolate flex min-h-[100svh] items-end overflow-hidden">
+  <img
+    src={site.images.hero}
+    alt="Alex Alessandroni Jr. at the piano"
+    class="absolute inset-0 -z-20 h-full w-full object-cover object-[60%_30%] opacity-70"
+    fetchpriority="high"
+  />
+  <!-- Stage-light vignette -->
+  <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_70%_30%,transparent_0%,rgba(10,10,10,0.55)_55%,#0a0a0a_100%)]"></div>
+  <div class="absolute inset-x-0 bottom-0 -z-10 h-2/3 bg-gradient-to-t from-ink via-ink/80 to-transparent"></div>
+
+  <div class="mx-auto w-full max-w-7xl px-5 pt-32 pb-16 sm:px-8 sm:pb-24">
+    <p class="eyebrow mb-6">Rome · Boston · Los Angeles</p>
+    <h1 class="text-6xl leading-[0.9] font-normal tracking-tight text-ivory sm:text-8xl lg:text-9xl">
+      Alex<br />Alessandroni <span class="text-muted">Jr.</span>
+    </h1>
+    <p class="mt-6 max-w-xl text-base text-muted sm:text-lg">
+      {site.roles.join(" · ")}. Musical director and keyboardist for Christina Aguilera, Pink, Nelly Furtado and Babyface, and a composer in his own right.
+    </p>
+
+    <div class="mt-9 flex flex-wrap gap-3">
+      <a href={site.lessonsUrl} class="btn-primary" target="_blank" rel="noopener">Book a piano lesson</a>
+      <a href="#music" class="btn-ghost">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+        Listen to Melodies of Life
+      </a>
+    </div>
+
+    <dl class="mt-14 grid max-w-2xl grid-cols-3 gap-6 border-t border-ivory/10 pt-6">
+      <div><dt class="text-xs tracking-widest text-faint uppercase">On stage since</dt><dd class="text-3xl text-ivory sm:text-4xl">{stats.since}</dd></div>
+      <div><dt class="text-xs tracking-widest text-faint uppercase">Tours</dt><dd class="text-3xl text-ivory sm:text-4xl">{stats.tours}+</dd></div>
+      <div><dt class="text-xs tracking-widest text-faint uppercase">TV appearances</dt><dd class="text-3xl text-ivory sm:text-4xl">{stats.tv}+</dd></div>
+    </dl>
+  </div>
+</section>

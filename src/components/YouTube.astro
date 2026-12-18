@@ -1,0 +1,51 @@
+---
+// Lightweight YouTube facade: shows a thumbnail and only loads the player on click.
+interface Props {
+  id: string;
+  title: string;
+  duration?: string;
+}
+const { id, title, duration } = Astro.props;
+---
+
+<yt-lite data-id={id} data-title={title} class="group relative block aspect-video overflow-hidden bg-ink-3">
+  <button type="button" class="absolute inset-0 h-full w-full cursor-pointer" aria-label={`Play: ${title}`}>
+    <img
+      src={`https://i.ytimg.com/vi/${id}/hqdefault.jpg`}
+      alt=""
+      loading="lazy"
+      class="h-full w-full object-cover opacity-80 transition duration-500 group-hover:scale-105 group-hover:opacity-100"
+    />
+    <span class="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/10 to-transparent"></span>
+    <span
+      class="absolute top-1/2 left-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center bg-ivory/90 text-ink transition group-hover:scale-110 group-hover:bg-white"
+    >
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
+    </span>
+    <span class="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 text-left">
+      <span class="text-xl text-ivory">{title}</span>
+      {duration && <span class="shrink-0 text-xs text-muted">{duration}</span>}
+    </span>
+  </button>
+</yt-lite>
+
+<script>
+  class YtLite extends HTMLElement {
+    connectedCallback() {
+      this.querySelector("button")?.addEventListener(
+        "click",
+        () => {
+          const iframe = document.createElement("iframe");
+          iframe.src = `https://www.youtube-nocookie.com/embed/${this.dataset.id}?autoplay=1&rel=0`;
+          iframe.title = this.dataset.title ?? "YouTube video";
+          iframe.allow = "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture";
+          iframe.allowFullscreen = true;
+          iframe.className = "absolute inset-0 h-full w-full";
+          this.replaceChildren(iframe);
+        },
+        { once: true },
+      );
+    }
+  }
+  customElements.define("yt-lite", YtLite);
+</script>

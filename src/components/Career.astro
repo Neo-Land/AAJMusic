@@ -1,0 +1,132 @@
+---
+import { tours, studio, tv, stats } from "../data/credits";
+
+const tabs = [
+  { id: "tours", label: "Tours", count: stats.tours },
+  { id: "tv", label: "Television", count: stats.tv },
+  { id: "studio", label: "Studio", count: stats.studio },
+];
+---
+
+<section id="career" class="py-24 sm:py-32">
+  <div class="mx-auto max-w-7xl px-5 sm:px-8">
+    <div class="reveal flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
+      <div>
+        <p class="eyebrow mb-4">Career</p>
+        <h2 class="section-title max-w-2xl">Three decades behind the world's biggest voices</h2>
+      </div>
+      <label class="relative block w-full max-w-sm">
+        <span class="sr-only">Search credits</span>
+        <svg class="pointer-events-none absolute top-1/2 left-4 -translate-y-1/2 text-faint" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.5-3.5"></path></svg>
+        <input
+          id="credit-search"
+          type="search"
+          placeholder="Search an artist, show or album…"
+          class="w-full border border-ivory/15 bg-ink-2 py-3 pr-4 pl-11 text-sm text-ivory placeholder:text-faint focus:border-ivory focus:outline-none"
+        />
+      </label>
+    </div>
+
+    <div class="reveal mt-10 flex gap-2 border-b border-ivory/10" role="tablist" aria-label="Credit type">
+      {
+        tabs.map((t, i) => (
+          <button
+            role="tab"
+            id={`tab-${t.id}`}
+            aria-controls={`panel-${t.id}`}
+            aria-selected={i === 0 ? "true" : "false"}
+            data-tab={t.id}
+            class="-mb-px border-b-2 border-transparent px-4 py-3 text-sm text-muted transition-colors hover:text-ivory aria-selected:border-ivory aria-selected:text-ivory"
+          >
+            {t.label} <span class="ml-1 text-faint">{t.count}</span>
+          </button>
+        ))
+      }
+    </div>
+
+    <!-- Tours -->
+    <div id="panel-tours" role="tabpanel" aria-labelledby="tab-tours" class="credit-panel mt-2">
+      <ul class="divide-y divide-ivory/5">
+        {
+          tours.map((t) => (
+            <li class="credit grid grid-cols-[4.5rem_1fr] gap-x-6 gap-y-1 py-5 sm:grid-cols-[7rem_1fr_auto]" data-search={`${t.artist} ${t.name} ${t.years} ${t.roles.join(" ")}`.toLowerCase()}>
+              <span class="text-xl text-ivory">{t.years}</span>
+              <div>
+                <p class="text-2xl text-ivory">{t.artist}</p>
+                <p class="text-sm text-muted">{t.name}</p>
+              </div>
+              <div class="col-start-2 flex flex-wrap gap-2 sm:col-start-3 sm:justify-end sm:self-center">
+                {t.roles.map((r) => (
+                  <span class={` px-3 py-1 text-xs ${r === "Musical Director" ? "bg-ivory/15 text-white" : "bg-ivory/5 text-muted"}`}>{r}</span>
+                ))}
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <!-- TV -->
+    <div id="panel-tv" role="tabpanel" aria-labelledby="tab-tv" class="credit-panel mt-8 hidden">
+      <div class="columns-1 gap-6 md:columns-2 lg:columns-3">
+        {
+          tv.map((g) => (
+            <article class="credit mb-6 break-inside-avoid border border-ivory/10 bg-ink-2 p-6" data-search={`${g.artist} ${g.appearances.join(" ")}`.toLowerCase()}>
+              <h3 class="text-2xl text-ivory">{g.artist}</h3>
+              <ul class="mt-3 space-y-1.5 text-sm text-muted">
+                {g.appearances.map((a) => <li>{a}</li>)}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    <!-- Studio -->
+    <div id="panel-studio" role="tabpanel" aria-labelledby="tab-studio" class="credit-panel mt-8 hidden">
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {
+          studio.map((s) => (
+            <article class="credit border border-ivory/10 bg-ink-2 p-6" data-search={`${s.artist} ${s.label} ${s.project}`.toLowerCase()}>
+              <p class="text-2xl text-ivory">{s.project}</p>
+              <p class="mt-1 text-sm text-ivory/90">{s.artist}</p>
+              <p class="mt-3 text-xs tracking-widest text-faint uppercase">{s.label}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+
+    <p id="credit-empty" class="hidden py-16 text-center text-muted">No credits match that search.</p>
+  </div>
+</section>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>("[data-tab]");
+  const panels = document.querySelectorAll<HTMLElement>(".credit-panel");
+  const search = document.getElementById("credit-search") as HTMLInputElement;
+  const empty = document.getElementById("credit-empty")!;
+  let active = "tours";
+
+  function applyFilter() {
+    const q = search.value.trim().toLowerCase();
+    const panel = document.getElementById(`panel-${active}`)!;
+    let shown = 0;
+    panel.querySelectorAll<HTMLElement>(".credit").forEach((el) => {
+      const match = !q || el.dataset.search!.includes(q);
+      el.hidden = !match;
+      if (match) shown++;
+    });
+    empty.classList.toggle("hidden", shown > 0);
+  }
+
+  function select(id: string) {
+    active = id;
+    tabs.forEach((t) => t.setAttribute("aria-selected", String(t.dataset.tab === id)));
+    panels.forEach((p) => p.classList.toggle("hidden", p.id !== `panel-${id}`));
+    applyFilter();
+  }
+
+  tabs.forEach((t) => t.addEventListener("click", () => select(t.dataset.tab!)));
+  search.addEventListener("input", applyFilter);
+</script>
