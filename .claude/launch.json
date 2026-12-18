@@ -6,6 +6,12 @@
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev", "--", "--port", "4321"],
       "port": 4321
+    },
+    {
+      "name": "portfolio-wrangler",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": ["--yes", "wrangler@4", "dev", "--config", "../ThisIsNehemias/wrangler.jsonc", "--port", "8787"],
+      "port": 8787
     }
   ]
 }

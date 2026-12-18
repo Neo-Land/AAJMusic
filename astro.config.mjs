@@ -9,7 +9,11 @@ const SITE_URL = "https://aajmusic.pages.dev";
 export default defineConfig({
   site: SITE_URL,
   integrations: [sitemap()],
+  // External CSS files only, so hosts with a strict style-src CSP can serve it.
+  build: { inlineStylesheets: "never" },
   vite: {
     plugins: [tailwindcss()],
+    // Never inline scripts: keeps the page compatible with a no-inline-script CSP.
+    build: { assetsInlineLimit: 0 },
   },
 });
